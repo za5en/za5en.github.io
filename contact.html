@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: #f4f4f4;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: #0066cc;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .lang-switcher {
+            display: flex;
+            gap: 10px;
+        }
+        .lang-btn {
+            padding: 5px 15px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .lang-btn:hover {
+            background: #0052a3;
+        }
+        .lang-btn.active {
+            background: #003d7a;
+        }
+        .lang-ru {
+            display: none;
+        }
+        .container {
+            flex: 1;
+            background: white;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 30px;
+            color: #222;
+        }
+        .contact-info {
+            margin: 40px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .email {
+            font-size: 1.5rem;
+            color: #0066cc;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .email a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        .email a:hover {
+            text-decoration: underline;
+        }
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+        .icon {
+            font-size: 3rem;
+            color: #0066cc;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Privacy Policy</a></li>
+                <li><a href="contact.html">Support</a></li>
+            </ul>
+        </nav>
+        <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="ru">RU</button>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="lang-en">
+            <h1>Support</h1>
+            
+            <div class="icon">✉️</div>
+            
+            <p>We are always ready to help you with any questions or issues related to our application and service.</p>
+            
+            <div class="contact-info">
+                <h2>Contact Us</h2>
+                <p>For all questions, including technical support, privacy policy inquiries, and other requests, please email us:</p>
+                
+                <div class="email">
+                    <a href="mailto:info@iv-group.pro">info@iv-group.pro</a>
+                </div>
+                
+                <p>We will try to respond to you as soon as possible.</p>
+            </div>
+            
+            <p>Please note that response time may be up to 48 hours on business days.</p>
+        </div>
+        
+        <div class="lang-ru">
+            <h1>Служба поддержки</h1>
+            
+            <div class="icon">✉️</div>
+            
+            <p>Мы всегда готовы помочь вам с любыми вопросами или проблемами, связанными с нашим приложением и сервисом.</p>
+            
+            <div class="contact-info">
+                <h2>Свяжитесь с нами</h2>
+                <p>По всем вопросам, включая техническую поддержку, вопросы о политике конфиденциальности и другие обращения, пожалуйста, напишите нам:</p>
+                
+                <div class="email">
+                    <a href="mailto:info@iv-group.pro">info@iv-group.pro</a>
+                </div>
+                
+                <p>Мы постараемся ответить вам в кратчайшие сроки.</p>
+            </div>
+            
+            <p>Обратите внимание, что время ответа может составлять до 48 часов в рабочие дни.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="lang-en">
+            <p>© 2026 IV Group. All rights reserved.</p>
+        </div>
+        <div class="lang-ru">
+            <p>© 2026 IV Group. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const langEnElements = document.querySelectorAll('.lang-en');
+            const langRuElements = document.querySelectorAll('.lang-ru');
+            
+            // Check if language is saved in localStorage
+            const savedLang = localStorage.getItem('language') || 'en';
+            setLanguage(savedLang);
+            
+            // Add click event listeners to language buttons
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    setLanguage(lang);
+                    localStorage.setItem('language', lang);
+                });
+            });
+            
+            function setLanguage(lang) {
+                // Update button states
+                langButtons.forEach(button => {
+                    if (button.getAttribute('data-lang') === lang) {
+                        button.classList.add('active');
+                    } else {
+                        button.classList.remove('active');
+                    }
+                });
+                
+                // Show/hide language content
+                if (lang === 'en') {
+                    langEnElements.forEach(el => el.style.display = 'block');
+                    langRuElements.forEach(el => el.style.display = 'none');
+                    
+                    // Update navigation links
+                    document.querySelector('nav a[href="index.html"]').textContent = 'Privacy Policy';
+                    document.querySelector('nav a[href="contact.html"]').textContent = 'Support';
+                    document.querySelector('title').textContent = 'Support';
+                } else {
+                    langEnElements.forEach(el => el.style.display = 'none');
+                    langRuElements.forEach(el => el.style.display = 'block');
+                    
+                    // Update navigation links
+                    document.querySelector('nav a[href="index.html"]').textContent = 'Политика конфиденциальности';
+                    document.querySelector('nav a[href="contact.html"]').textContent = 'Поддержка';
+                    document.querySelector('title').textContent = 'Поддержка';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
